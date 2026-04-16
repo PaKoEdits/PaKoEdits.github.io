@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pako Edits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #070707;
+      --surface:  #0f0f0f;
+      --border:   rgba(255,255,255,0.06);
+      --text:     #e2e2e2;
+      --muted:    #555;
+      --shadow:   #c026d3;
+      --impulse:  #f97316;
+      --insights: #00d4ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 100px;
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,38,211,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(0,212,255,0.04) 0%, transparent 60%);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(56px, 12vw, 110px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 0.95;
+      background: linear-gradient(160deg, #ffffff 30%, #444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 28px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    .pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pill {
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid;
+      letter-spacing: 0.3px;
+      transition: transform 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .pill:hover { transform: translateY(-3px); }
+
+    .pill-shadow   { color: var(--shadow);   border-color: rgba(192,38,211,0.3);  background: rgba(192,38,211,0.05); }
+    .pill-impulse  { color: var(--impulse);  border-color: rgba(249,115,22,0.3);  background: rgba(249,115,22,0.05); }
+    .pill-insights { color: var(--insights); border-color: rgba(0,212,255,0.3);   background: rgba(0,212,255,0.05);  }
+
+    .pill-shadow:hover   { background: rgba(192,38,211,0.12); border-color: var(--shadow);   }
+    .pill-impulse:hover  { background: rgba(249,115,22,0.12); border-color: var(--impulse);  }
+    .pill-insights:hover { background: rgba(0,212,255,0.12);  border-color: var(--insights); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .scroll-bar {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.25), transparent);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.25; transform: scaleY(1); }
+      50%      { opacity: 0.9;  transform: scaleY(0.55); }
+    }
+
+    /* ─── CHANNEL SECTIONS ─── */
+    .section-wrap {
+      border-top: 1px solid var(--border);
+    }
+
+    .channel-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 100px 24px;
+    }
+
+    .channel-header {
+      margin-bottom: 52px;
+    }
+
+    .channel-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .channel-rule {
+      width: 36px;
+      height: 2px;
+      margin-bottom: 28px;
+      border-radius: 2px;
+    }
+
+    .channel-name {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .channel-desc {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.7;
+    }
+
+    /* ─── VIDEO GRID ─── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .video-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .video-grid { grid-template-columns: 1fr; }
+    }
+
+    .video-card {
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      padding-bottom: 177.78%;
+      background: #0c0c0c;
+    }
+
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Placeholder shown when no video ID is set */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #2a2a2a;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .video-placeholder svg {
+      opacity: 0.25;
+    }
+
+    /* ─── SECTION GLOWS ─── */
+    .glow-shadow   { background: radial-gradient(ellipse 70% 50% at 10% 50%, rgba(192,38,211,0.05) 0%, transparent 70%); }
+    .glow-impulse  { background: radial-gradient(ellipse 70% 50% at 90% 50%, rgba(249,115,22,0.05) 0%, transparent 70%); }
+    .glow-insights { background: radial-gradient(ellipse 70% 50% at 10% 50%, rgba(0,212,255,0.05) 0%, transparent 70%); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 64px 24px;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero">
+  <p class="hero-eyebrow">Faceless Video Production</p>
+  <h1 class="hero-title">Pako Edits</h1>
+  <p class="hero-sub">Three channels. One vision. Dark cinematic content built to stop the scroll.</p>
+  <div class="pills">
+    <a href="#aishadowmind" class="pill pill-shadow">@aishadowmind</a>
+    <a href="#aiimpulse007" class="pill pill-impulse">@aiimpulse007</a>
+    <a href="#4i-insights"  class="pill pill-insights">@4i-insights</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ════════════ AISHADOWMIND ════════════ -->
+<div id="aishadowmind" class="section-wrap glow-shadow">
+  <div class="channel-section">
+    <div class="channel-header">
+      <span class="channel-tag" style="color: var(--shadow);">Dark Psychology</span>
+      <div class="channel-rule" style="background: var(--shadow);"></div>
+      <h2 class="channel-name">@aishadowmind</h2>
+      <p class="channel-desc">Manipulation exposed. Psychological patterns most people never see. Content that rewires how you read people.</p>
+    </div>
+    <div class="video-grid">
+
+      <!-- REPLACE: swap VIDEO_ID_S1 / S2 / S3 with real YouTube video IDs -->
+      <div class="video-card" style="border-color: rgba(192,38,211,0.18); box-shadow: 0 0 0 0 rgba(192,38,211,0);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(192,38,211,0.15)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_S1?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card" style="border-color: rgba(192,38,211,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(192,38,211,0.15)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_S2?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card" style="border-color: rgba(192,38,211,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(192,38,211,0.15)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_S3?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ AIIMPULSE007 ════════════ -->
+<div id="aiimpulse007" class="section-wrap glow-impulse">
+  <div class="channel-section">
+    <div class="channel-header">
+      <span class="channel-tag" style="color: var(--impulse);">Raw Motivation</span>
+      <div class="channel-rule" style="background: var(--impulse);"></div>
+      <h2 class="channel-name">@aiimpulse007</h2>
+      <p class="channel-desc">No fluff. No comfort. Raw unfiltered speech that hits where it hurts and forces you to move.</p>
+    </div>
+    <div class="video-grid">
+
+      <!-- REPLACE: swap VIDEO_ID_I1 / I2 / I3 with real YouTube video IDs -->
+      <div class="video-card" style="border-color: rgba(249,115,22,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(249,115,22,0.15)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_I1?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card" style="border-color: rgba(249,115,22,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(249,115,22,0.15)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_I2?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card" style="border-color: rgba(249,115,22,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(249,115,22,0.15)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_I3?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ 4I-INSIGHTS ════════════ -->
+<div id="4i-insights" class="section-wrap glow-insights">
+  <div class="channel-section">
+    <div class="channel-header">
+      <span class="channel-tag" style="color: var(--insights);">AI &amp; Tech</span>
+      <div class="channel-rule" style="background: var(--insights);"></div>
+      <h2 class="channel-name">@4i-insights</h2>
+      <p class="channel-desc">AI and tech news stripped down to what actually matters. No hype. Just what this means for you.</p>
+    </div>
+    <div class="video-grid">
+
+      <!-- REPLACE: swap VIDEO_ID_T1 / T2 / T3 with real YouTube video IDs -->
+      <div class="video-card" style="border-color: rgba(0,212,255,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(0,212,255,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_T1?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card" style="border-color: rgba(0,212,255,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(0,212,255,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_T2?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="video-card" style="border-color: rgba(0,212,255,0.18);" onmouseenter="this.style.boxShadow='0 12px 40px rgba(0,212,255,0.12)'" onmouseleave="this.style.boxShadow='none'">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_T3?rel=0&modestbranding=1&color=white" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-title">Pako Edits</div>
+  <p class="footer-tagline">Faceless. Cinematic. Relentless.</p>
+  <div class="footer-dots">
+    <div class="dot" style="background: var(--shadow);"></div>
+    <div class="dot" style="background: var(--impulse);"></div>
+    <div class="dot" style="background: var(--insights);"></div>
+  </div>
+</footer>
+
+</body>
+</html>
